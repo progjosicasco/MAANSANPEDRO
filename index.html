@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ministerio Apostólico Alcanzando las Naciones — San Pedro, Buenos Aires</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ===================== CSS VARIABLES ===================== */
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #e2c47a;
+      --gold-dark: #9a7a30;
+      --navy: #0D1B2A;
+      --navy-mid: #152338;
+      --navy-light: #1e3050;
+      --white: #ffffff;
+      --off-white: #f5f0e8;
+      --burgundy: #6B2D4E;
+      --purple: #3B2060;
+      --text-muted: rgba(255,255,255,0.65);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Jost', sans-serif;
+      --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* ===================== RESET & BASE ===================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    section { overflow: hidden; }
+
+    /* ===================== SCROLLBAR ===================== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ===================== UTILITIES ===================== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section-label {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--white);
+    }
+    .section-title span { color: var(--gold); font-style: italic; }
+    .gold-line {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 20px 0 32px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(201, 168, 76, 0.35);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.5);
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* ===================== FADE-IN ANIMATIONS ===================== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .fade-in-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in-left.visible { opacity: 1; transform: translateX(0); }
+    .fade-in-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in-right.visible { opacity: 1; transform: translateX(0); }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+    .delay-6 { transition-delay: 0.6s; }
+
+    /* ===================== NAVBAR ===================== */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: var(--transition);
+    }
+    #navbar.scrolled {
+      background: rgba(13, 27, 42, 0.97);
+      backdrop-filter: blur(16px);
+      padding: 12px 0;
+      box-shadow: 0 4px 40px rgba(0,0,0,0.4);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+    }
+    #navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+    }
+    .nav-logo .logo-main {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+    }
+    .nav-logo .logo-sub {
+      font-family: var(--font-sans);
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy) !important;
+      padding: 10px 24px;
+      font-size: 0.72rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      transition: var(--transition);
+    }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(13, 27, 42, 0.98);
+      backdrop-filter: blur(20px);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.05em;
+      transition: color 0.3s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-close {
+      position: absolute;
+      top: 24px; right: 24px;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    /* ===================== HERO ===================== */
+    #hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(13,27,42,0.7) 0%, rgba(13,27,42,0.5) 40%, rgba(13,27,42,0.85) 100%),
+        url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1600&q=80&auto=format&fit=crop') center/cover no-repeat;
+      z-index: 0;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse at 20% 50%, rgba(107,45,78,0.25) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(59,32,96,0.3) 0%, transparent 60%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 20px;
+      border: 1px solid rgba(201,168,76,0.4);
+      background: rgba(201,168,76,0.08);
+      backdrop-filter: blur(8px);
+      margin-bottom: 28px;
+    }
+    .hero-badge span {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .hero-badge i { color: var(--gold); font-size: 0.7rem; }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 20px;
+      text-shadow: 0 4px 40px rgba(0,0,0,0.5);
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+      display: block;
+    }
+    .hero-sub {
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.8);
+      max-width: 560px;
+      margin: 0 auto 40px;
+      line-height: 1.8;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      z-index: 1;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ===================== HORARIOS ===================== */
+    #horarios {
+      background: var(--navy-mid);
+      padding: 80px 0;
+      border-top: 1px solid rgba(201,168,76,0.15);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .horarios-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .horarios-header .gold-line { margin: 20px auto 0; }
+    .horarios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .horario-card {
+      background: linear-gradient(135deg, rgba(30,48,80,0.8), rgba(21,35,56,0.9));
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 32px 24px;
+      text-align: center;
+      position: relative;
+      transition: var(--transition);
+      overflow: hidden;
+    }
+    .horario-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .horario-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+    .horario-card:hover::before { opacity: 1; }
+    .horario-icon {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+    .horario-dia {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .horario-tipo {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .horario-hora {
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: var(--white);
+      font-variant-numeric: tabular-nums;
+    }
+    .horario-hora span { color: var(--gold); }
+
+    /* ===================== NOSOTROS ===================== */
+    #nosotros {
+      padding: 100px 0;
+      background: var(--navy);
+    }
+    .nosotros-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .nosotros-image {
+      position: relative;
+    }
+    .nosotros-img-main {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      background: linear-gradient(135deg, #1e3050, #0d1b2a);
+      background-image: url('https://images.unsplash.com/photo-1445445290350-18a3b86e0b5a?w=800&q=80&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+    }
+    .nosotros-accent {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      width: 200px;
+      height: 200px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--burgundy));
+      opacity: 0.12;
+      z-index: 0;
+    }
+    .nosotros-frame {
+      position: absolute;
+      top: -16px; left: -16px;
+      right: 24px; bottom: 24px;
+      border: 1px solid rgba(201,168,76,0.25);
+      z-index: 0;
+    }
+    .nosotros-img-wrap {
+      position: relative;
+      z-index: 1;
+    }
+    .pastor-tag {
+      position: absolute;
+      bottom: 0; left: 0;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 14px 24px;
+      z-index: 2;
+    }
+    .pastor-tag strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .pastor-tag span {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .nosotros-text p {
+      color: rgba(255,255,255,0.75);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+      line-height: 1.85;
+    }
+    .nosotros-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(201,168,76,0.2);
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-top: 4px;
+    }
+
+    /* ===================== MINISTERIOS ===================== */
+    #ministerios {
+      padding: 100px 0;
+      background: linear-gradient(180deg, var(--navy-mid) 0%, var(--navy) 100%);
+    }
+    .ministerios-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .ministerios-header .gold-line { margin: 20px auto; }
+    .ministerios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .ministerio-card {
+      background: linear-gradient(145deg, rgba(21,35,56,0.9), rgba(13,27,42,0.95));
+      border: 1px solid rgba(201,168,76,0.15);
+      padding: 40px 32px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .ministerio-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--burgundy));
+      transform: scaleX(0);
+      transition: transform 0.4s;
+    }
+    .ministerio-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+    .ministerio-card:hover::after { transform: scaleX(1); }
+    .ministerio-icon {
+      width: 64px; height: 64px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(107,45,78,0.1));
+      border: 1px solid rgba(201,168,76,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+    .ministerio-name {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .ministerio-desc {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+    }
+
+    /* ===================== VERSÍCULO ===================== */
+    #versiculo {
+      padding: 100px 24px;
+      background: 
+        linear-gradient(135deg, rgba(107,45,78,0.4) 0%, rgba(59,32,96,0.5) 50%, rgba(13,27,42,0.9) 100%),
+        url('https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?w=1600&q=80&auto=format&fit=crop') center/cover no-repeat;
+      text-align: center;
+      position: relative;
+    }
+    .versiculo-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .quote-mark {
+      font-family: var(--font-serif);
+      font-size: 8rem;
+      line-height: 0.5;
+      color: var(--gold);
+      opacity: 0.25;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .versiculo-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+      font-weight: 600;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.5;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+      margin-bottom: 24px;
+    }
+    .versiculo-ref {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ===================== EVENTOS ===================== */
+    #eventos {
+      padding: 100px 0;
+      background: var(--navy);
+    }
+    .eventos-header {
+      margin-bottom: 56px;
+    }
+    .eventos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+    .evento-card {
+      background: var(--navy-light);
+      border: 1px solid rgba(201,168,76,0.15);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .evento-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(0,0,0,0.4); }
+    .evento-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .evento-date-badge {
+      position: absolute;
+      top: 16px; right: 16px;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 8px 14px;
+      text-align: center;
+    }
+    .evento-date-badge .day {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1;
+      display: block;
+    }
+    .evento-date-badge .month {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .evento-body { padding: 28px 24px; }
+    .evento-tipo {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .evento-titulo {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .evento-desc {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+    }
+    .evento-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      transition: gap 0.3s;
+    }
+    .evento-link:hover { gap: 12px; }
+
+    /* ===================== CONTACTO ===================== */
+    #contacto {
+      padding: 100px 0 0;
+      background: var(--navy-mid);
+    }
+    .contacto-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+      padding-bottom: 80px;
+    }
+    .contacto-info p {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 32px;
+    }
+    .contacto-items { display: flex; flex-direction: column; gap: 20px; }
+    .contacto-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .contacto-item-icon {
+      width: 44px; height: 44px;
+      border-radius: 8px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .contacto-item-text strong {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+    .contacto-item-text span {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.75);
+    }
+    .contacto-social {
+      display: flex;
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .social-btn {
+      width: 44px; height: 44px;
+      border-radius: 8px;
+      border: 1px solid rgba(201,168,76,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.7);
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+    .social-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--navy);
+      transform: translateY(-3px);
+    }
+    .mapa-wrap {
+      width: 100%;
+      height: 400px;
+      border: 1px solid rgba(201,168,76,0.2);
+      overflow: hidden;
+      position: relative;
+    }
+    .mapa-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: brightness(0.85) saturate(0.8) contrast(1.1);
+    }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(201,168,76,0.15);
+      padding: 48px 0 32px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 24px;
+    }
+    .footer-logo {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .footer-logo span { color: var(--gold); font-style: italic; }
+    .footer-tagline {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 4px;
+    }
+    .footer-social {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+    .footer-social a {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+    .footer-social a:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--navy);
+      transform: translateY(-3px);
+    }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .footer-links a {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      width: 100%;
+      text-align: center;
+    }
+    .footer-bottom p {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.05em;
+    }
+    .footer-verse {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: rgba(201,168,76,0.7);
+      max-width: 400px;
+      text-align: center;
+    }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 900px) {
+      .nosotros-inner { grid-template-columns: 1fr; gap: 48px; }
+      .contacto-inner { grid-template-columns: 1fr; }
+      .nosotros-image { display: none; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-title { font-size: clamp(2.2rem, 8vw, 3.5rem); }
+      .nosotros-stats { grid-template-columns: repeat(3, 1fr); }
+      .horarios-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .horarios-grid { grid-template-columns: 1fr; }
+      .nosotros-stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .stat-num { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =================== NAVBAR =================== -->
+  <nav id="navbar">
+    <div class="container">
+      <a href="#inicio" class="nav-logo">
+        <span class="logo-main">Ministerio Apostólico</span>
+        <span class="logo-sub">Alcanzando las Naciones · San Pedro</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#horarios">Servicios</a></li>
+        <li><a href="#ministerios">Ministerios</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#contacto" class="nav-cta">Visítanos</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose"><i class="fa fa-times"></i></button>
+    <a href="#inicio" class="mobile-link">Inicio</a>
+    <a href="#nosotros" class="mobile-link">Nosotros</a>
+    <a href="#horarios" class="mobile-link">Servicios</a>
+    <a href="#ministerios" class="mobile-link">Ministerios</a>
+    <a href="#contacto" class="mobile-link">Contacto</a>
+    <a href="#contacto" class="mobile-link" style="color: var(--gold);">Visítanos</a>
+  </div>
+
+  <!-- =================== HERO =================== -->
+  <section id="inicio">
+    <div id="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="hero-badge fade-in">
+          <i class="fa fa-globe"></i>
+          <span>San Pedro, Buenos Aires, Argentina</span>
+        </div>
+        <h1 class="hero-title fade-in delay-1">
+          Alcanzando las Naciones
+          <em>para Cristo</em>
+        </h1>
+        <p class="hero-sub fade-in delay-2">
+          Un movimiento apostólico ungido para transformar vidas, familias y comunidades. Dios nos llamó a impactar San Pedro y llegar al mundo entero.
+        </p>
+        <div class="hero-buttons fade-in delay-3">
+          <a href="#nosotros" class="btn btn-primary">
+            <i class="fa fa-arrow-down"></i> Conocé más
+          </a>
+          <a href="https://www.facebook.com/MinisterioApostolicoSanPedro" target="_blank" class="btn btn-outline">
+            <i class="fab fa-facebook"></i> Ver en Facebook
+          </a>
+        </div>
+      </div>
+      <div class="hero-scroll">
+        <span>Descubrí</span>
+        <i class="fa fa-chevron-down"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== HORARIOS =================== -->
+  <section id="horarios">
+    <div class="container">
+      <div class="horarios-header fade-in">
+        <span class="section-label"><i class="fa fa-clock"></i> &nbsp; Reuniones</span>
+        <h2 class="section-title">Sumate a <span>nuestros servicios</span></h2>
+        <div class="gold-line"></div>
+      </div>
+      <div class="horarios-grid">
+        <div class="horario-card fade-in delay-1">
+          <div class="horario-icon"><i class="fa fa-church"></i></div>
+          <div class="horario-dia">Domingo</div>
+          <div class="horario-tipo">Culto de mañana</div>
+          <div class="horario-hora"><span>10</span>:00 hs</div>
+        </div>
+        <div class="horario-card fade-in delay-2">
+          <div class="horario-icon"><i class="fa fa-sun"></i></div>
+          <div class="horario-dia">Domingo</div>
+          <div class="horario-tipo">Culto de noche</div>
+          <div class="horario-hora"><span>19</span>:00 hs</div>
+        </div>
+        <div class="horario-card fade-in delay-3">
+          <div class="horario-icon"><i class="fa fa-pray"></i></div>
+          <div class="horario-dia">Miércoles</div>
+          <div class="horario-tipo">Noche de oración</div>
+          <div class="horario-hora"><span>20</span>:00 hs</div>
+        </div>
+        <div class="horario-card fade-in delay-4">
+          <div class="horario-icon"><i class="fa fa-fire"></i></div>
+          <div class="horario-dia">Viernes</div>
+          <div class="horario-tipo">Jóvenes</div>
+          <div class="horario-hora"><span>20</span>:00 hs</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== NOSOTROS =================== -->
+  <section id="nosotros">
+    <div class="container">
+      <div class="nosotros-inner">
+        <div class="nosotros-image fade-in-left">
+          <div class="nosotros-frame"></div>
+          <div class="nosotros-img-wrap">
+            <div class="nosotros-img-main"></div>
+            <div class="pastor-tag">
+              <strong>Jonatan González</strong>
+              <span>Pastor Principal</span>
+            </div>
+          </div>
+          <div class="nosotros-accent"></div>
+        </div>
+        <div class="nosotros-text fade-in-right">
+          <span class="section-label"><i class="fa fa-cross"></i> &nbsp; Nuestra historia</span>
+          <h2 class="section-title">Un ministerio con <span>visión apostólica</span></h2>
+          <div class="gold-line"></div>
+          <p>
+            El Ministerio Apostólico Alcanzando las Naciones nació con una convicción clara: que Dios tiene un propósito eterno para San Pedro y la región. Bajo el liderazgo del Pastor <strong style="color: var(--gold);">Jonatan González</strong>, este ministerio ha crecido como una iglesia de presencia, de poder y de misión.
+          </p>
+          <p>
+            Creemos en el mover apostólico y profético de los últimos tiempos. Somos una iglesia que ora, que adora con autenticidad y que va a las calles, a los barrios y a las naciones con el mensaje transformador del evangelio de Jesucristo.
+          </p>
+          <p>
+            Nuestra visión es ver a San Pedro y cada rincón de la tierra lleno del conocimiento de la gloria de Dios. Somos una familia que te recibe, que te acompaña y que te equipa para el propósito que Dios tiene para tu vida.
+          </p>
+          <div class="nosotros-stats">
+            <div class="stat-item">
+              <span class="stat-num">+10</span>
+              <span class="stat-label">Años de ministerio</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">6</span>
+              <span class="stat-label">Ministerios activos</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">∞</span>
+              <span class="stat-label">Naciones alcanzadas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== MINISTERIOS =================== -->
+  <section id="ministerios">
+    <div class="container">
+      <div class="ministerios-header fade-in">
+        <span class="section-label"><i class="fa fa-hands-helping"></i> &nbsp; Ministerios</span>
+        <h2 class="section-title">Un lugar para <span>cada uno</span></h2>
+        <div class="gold-line"></div>
+        <p style="color: rgba(255,255,255,0.6); font-size:0.95rem; max-width: 520px; margin: 0 auto;">
+          Tenemos ministerios diseñados para cada etapa de la vida. Aquí hay un lugar para ti y tu familia.
+        </p>
+      </div>
+      <div class="ministerios-grid">
+        <div class="ministerio-card fade-in delay-1">
+          <div class="ministerio-icon"><i class="fa fa-child"></i></div>
+          <div class="ministerio-name">Niños</div>
+          <p class="ministerio-desc">Un espacio seguro, creativo y lleno de vida donde los más pequeños encuentran a Jesús de manera genuina y divertida.</p>
+        </div>
+        <div class="ministerio-card fade-in delay-2">
+          <div class="ministerio-icon"><i class="fa fa-bolt"></i></div>
+          <div class="ministerio-name">Jóvenes</div>
+          <p class="ministerio-desc">Una generación apasionada por Dios, desafiada a vivir diferente y equipada para ser agentes de cambio en su entorno.</p>
+        </div>
+        <div class="ministerio-card fade-in delay-3">
+          <div class="ministerio-icon"><i class="fa fa-female"></i></div>
+          <div class="ministerio-name">Mujeres</div>
+          <p class="ministerio-desc">Un ministerio que honra, fortalece y libera a la mujer para caminar en la plenitud de su identidad en Cristo.</p>
+        </div>
+        <div class="ministerio-card fade-in delay-4">
+          <div class="ministerio-icon"><i class="fa fa-shield-alt"></i></div>
+          <div class="ministerio-name">Varones</div>
+          <p class="ministerio-desc">Hombres formados en carácter, fe y liderazgo, llamados a ser cabeza espiritual en sus hogares y comunidades.</p>
+        </div>
+        <div class="ministerio-card fade-in delay-5">
+          <div class="ministerio-icon"><i class="fa fa-music"></i></div>
+          <div class="ministerio-name">Alabanza</div>
+          <p class="ministerio-desc">Un equipo de adoradores que prepara la atmósfera para que la presencia de Dios descienda de manera poderosa.</p>
+        </div>
+        <div class="ministerio-card fade-in delay-6">
+          <div class="ministerio-icon"><i class="fa fa-globe-americas"></i></div>
+          <div class="ministerio-name">Misiones</div>
+          <p class="ministerio-desc">El corazón de nuestra iglesia: ir al mundo entero. Apoyamos misioneros y realizamos salidas evangelísticas en la región.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== VERSÍCULO =================== -->
+  <section id="versiculo">
+    <div class="versiculo-inner fade-in">
+      <span class="quote-mark">"</span>
+      <p class="versiculo-text">
+        "Por tanto, id y haced discípulos a todas las naciones, bautizándolos en el nombre del Padre, del Hijo y del Espíritu Santo."
+      </p>
+      <span class="versiculo-ref">— Mateo 28:19 · La Gran Comisión</span>
+    </div>
+  </section>
+
+  <!-- =================== EVENTOS =================== -->
+  <section id="eventos">
+    <div class="container">
+      <div class="eventos-header fade-in">
+        <span class="section-label"><i class="fa fa-calendar-alt"></i> &nbsp; Agenda</span>
+        <h2 class="section-title">Próximos <span>eventos</span></h2>
+        <div class="gold-line"></div>
+      </div>
+      <div class="eventos-grid">
+        <div class="evento-card fade-in delay-1">
+          <div class="evento-img" style="background-image: linear-gradient(135deg, #3B2060, #6B2D4E), url('https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?w=600&q=80&auto=format&fit=crop'); background-size: cover; background-position: center; position: relative;">
+            <div class="evento-date-badge">
+              <span class="day">14</span>
+              <span class="month">Jun</span>
+            </div>
+          </div>
+          <div class="evento-body">
+            <div class="evento-tipo">Congreso</div>
+            <div class="evento-titulo">Congreso Apostólico Regional 2025</div>
+            <p class="evento-desc">Un encuentro de iglesias apostólicas de la región para buscar el rostro de Dios y recibir impartición. Oradores invitados de nivel nacional.</p>
+            <a href="#contacto" class="evento-link">Más información <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="evento-card fade-in delay-2">
+          <div class="evento-img" style="background-image: linear-gradient(135deg, #0D1B2A, #1e3050), url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=80&auto=format&fit=crop'); background-size: cover; background-position: center; position: relative;">
+            <div class="evento-date-badge">
+              <span class="day">28</span>
+              <span class="month">Jun</span>
+            </div>
+          </div>
+          <div class="evento-body">
+            <div class="evento-tipo">Retiro</div>
+            <div class="evento-titulo">Retiro de Jóvenes — Fuego en el Desierto</div>
+            <p class="evento-desc">Tres días de encuentro, adoración y desafío para los jóvenes del ministerio. Un espacio para encontrarse con Dios de manera profunda.</p>
+            <a href="#contacto" class="evento-link">Más información <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="evento-card fade-in delay-3">
+          <div class="evento-img" style="background-image: linear-gradient(135deg, #1a0a2e, #3B2060), url('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600&q=80&auto=format&fit=crop'); background-size: cover; background-position: center; position: relative;">
+            <div class="evento-date-badge">
+              <span class="day">12</span>
+              <span class="month">Jul</span>
+            </div>
+          </div>
+          <div class="evento-body">
+            <div class="evento-tipo">Adoración</div>
+            <div class="evento-titulo">Noche de Gloria — Adoración sin límites</div>
+            <p class="evento-desc">Una velada especial dedicada completamente a la adoración. Un lugar de encuentro con la presencia de Dios, abierto a toda la comunidad.</p>
+            <a href="#contacto" class="evento-link">Más información <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== CONTACTO =================== -->
+  <section id="contacto">
+    <div class="container">
+      <div class="contacto-inner">
+        <div class="contacto-info fade-in-left">
+          <span class="section-label"><i class="fa fa-map-marker-alt"></i> &nbsp; Cómo llegar</span>
+          <h2 class="section-title">Estamos en <span>San Pedro</span></h2>
+          <div class="gold-line"></div>
+          <p>
+            Nos encontramos en el corazón de San Pedro, Buenos Aires. Te esperamos con los brazos abiertos. No importa tu historia — aquí hay un lugar para vos.
+          </p>
+          <div class="contacto-items">
+            <div class="contacto-item">
+              <div class="contacto-item-icon"><i class="fa fa-map-marker-alt"></i></div>
+              <div class="contacto-item-text">
+                <strong>Dirección</strong>
+                <span>San Pedro, Buenos Aires, Argentina</span>
+              </div>
+            </div>
+            <div class="contacto-item">
+              <div class="contacto-item-icon"><i class="fa fa-phone"></i></div>
+              <div class="contacto-item-text">
+                <strong>Teléfono</strong>
+                <span>+54 9 XXXX XXX-XXXX</span>
+              </div>
+            </div>
+            <div class="contacto-item">
+              <div class="contacto-item-icon"><i class="fa fa-envelope"></i></div>
+              <div class="contacto-item-text">
+                <strong>Email</strong>
+                <span>contacto@ministerioalcanzandonaciones.com</span>
+              </div>
+            </div>
+            <div class="contacto-item">
+              <div class="contacto-item-icon"><i class="fab fa-facebook"></i></div>
+              <div class="contacto-item-text">
+                <strong>Facebook</strong>
+                <a href="https://www.facebook.com/MinisterioApostolicoSanPedro" target="_blank" style="color: var(--gold); font-size: 0.9rem;">
+                  /MinisterioApostolicoSanPedro
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="contacto-social">
+            <a href="https://www.facebook.com/MinisterioApostolicoSanPedro" target="_blank" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-btn" title="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="mapa-wrap fade-in-right">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d52808.32!2d-59.66!3d-33.68!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bb68b0c0c0b0b1%3A0x3b3b3b3b3b3b3b3b!2sSan%20Pedro%2C%20Buenos%20Aires!5e0!3m2!1ses!2sar!4v1700000000000!5m2!1ses!2sar"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Ubicación — San Pedro, Buenos Aires">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== FOOTER =================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-logo">Ministerio Apostólico <span>Alcanzando las Naciones</span></div>
+          <div class="footer-tagline">San Pedro · Buenos Aires · Argentina</div>
+        </div>
+        <p class="footer-verse">
+          "Porque la tierra será llena del conocimiento de la gloria del Señor, como las aguas cubren el mar." — Habacuc 2:14
+        </p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/MinisterioApostolicoSanPedro" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+        <div class="footer-links">
+          <a href="#inicio">Inicio</a>
+          <a href="#nosotros">Nosotros</a>
+          <a href="#horarios">Servicios</a>
+          <a href="#ministerios">Ministerios</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2025 Ministerio Apostólico Alcanzando las Naciones — San Pedro, Buenos Aires. Pastor Jonatan González.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================== JAVASCRIPT =================== -->
+  <script>
+    // --- Navbar scroll ---
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // --- Hamburger menu ---
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileClose = document.getElementById('mobileClose');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    });
+
+    const closeMenu = () => {
+      hamburger.classList.remove('active');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    };
+
+    mobileClose.addEventListener('click', closeMenu);
+    mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+    // --- Scroll animations ---
+    const animatedEls = document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    animatedEls.forEach(el => observer.observe(el));
+
+    // --- Smooth active nav link ---
+    const sections = document.querySelectorAll('section[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 120) {
+          current = section.getAttribute('id');
+        }
+      });
+      navAnchors.forEach(a => {
+        a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--gold)' : '';
+      });
+    });
+  </script>
+</body>
+</html>
